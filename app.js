@@ -341,6 +341,12 @@ function prepBanner(v) {
   const st = md(v.nextSeunStart), how = db.settings.yearBoundary === 'seol' ? '설' : '입춘';
   return `<div class="banner flag">${I('flag')}<span><b>다음 해 준비</b> 남은 ${josa(months, '은/는')} 정리·점검 위주로 가요. 새해 운(${v.nextY.gz}년)은 ${st}(${how})부터예요.</span></div>`;
 }
+/* 1202 MJ '응 넣어줘' — 달수 「2027년 목사주 운세」(쇼츠 v29HmnPT2_A): 그해 전체 기운 한 줄 (종목·주가 예언은 넣지 않음) */
+const YEAR_NOTE = { '丁未': { y: 2027, t: '목(나무) 기운이 마르는 해', d: '나무·녹색이 귀해져서 사람들이 자연·녹색에 끌린다고 봐요. 행운 색 = 녹색·연두·민트. 생명(목)과 이어져 아이·가족에 마음이 가는 해예요.' } };
+function yearNote(v) {
+  const hit = [v.Y, v.nextY].map(x => x && YEAR_NOTE[x.gz] && { ...YEAR_NOTE[x.gz], gz: x.gz }).filter(Boolean)[0];
+  return hit ? `<div class="banner">${I('flag')}<span><b>${hit.y}년(${hit.gz}) · ${hit.t}</b> ${hit.d} <small>(달수 방식)</small></span></div>` : '';
+}
 const calcBox = (rows, extra = '') => `<details class="calc"><summary>어떻게 계산했나요?</summary><div class="calc-b"><div class="parts num">${rows.map(([k, v]) => `<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>${extra}</div></details>`;
 
 // ── 나침반 다이얼: 네 방향 = 네 가지 때, 바늘이 이번 달 쪽을 가리킴 ──
@@ -428,6 +434,7 @@ function pageHome() {
     <div class="compass"><div class="verdict-t"><p class="vk">이번 달은 <span class="num">${md(v.monthStart)}–${md(mEnd)}</span></p><h2>${S.CLASSES[v.cls].name}</h2><p class="vsub">${SUB(v.cls, v.base)}</p></div>${dial(v.cls)}</div>
     ${readingChips(Dd ? Dd.total : 0, v.Y.total, v.nextY.total)}
     ${v.prepBadge ? prepBanner(v) : ''}
+    ${yearNote(v)}
     <button type="button" class="linkbtn" data-act="why" aria-haspopup="dialog">왜 이렇게 볼까요${I('chev', 'i chev-r')}</button>
   </section>
   <section class="card todo k-${v.cls}" aria-labelledby="actsT"><div class="ch"><h2 id="actsT">이번 달 이렇게 해요</h2></div>
